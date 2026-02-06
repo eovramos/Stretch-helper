@@ -19,6 +19,8 @@ public partial class StretchPerformance : ContentPage
 		m_timer = dispatcher.CreateTimer();
 		m_timer.Interval = TimeSpan.FromSeconds(1);
 		m_timer.Tick += TimerClick;
+		//Adding a comment
+
 
 	}
 

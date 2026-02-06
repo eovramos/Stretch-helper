@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StretchHelper.MainPage">
+
+    <Grid RowDefinitions="100, Auto, *"
+          ColumnDefinitions="Auto"
+          Padding="10">
+
+        <Label Text="Home PH"
+               FontSize="Header"
+               TextColor="DeepSkyBlue"
+                Grid.Row="1"/>
+        <Label Text = "Timer"
+               FontSize="Medium"
+               x:Name="TimeNow"/>
+        <Button Text="Performance"
+                Grid.Row="2"
+                Clicked="NavToStretchList"
+                HeightRequest="100"/>
+    </Grid>
+
+</ContentPage>

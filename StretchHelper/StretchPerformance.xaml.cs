@@ -1,0 +1,63 @@
+using Microsoft.Maui.Dispatching;
+namespace StretchHelper;
+
+public partial class StretchPerformance : ContentPage
+{
+	//Setup Timer vairables
+	private IDispatcherTimer m_timer;
+	private TimeSpan m_elapsedTime;
+	private bool m_running;
+	public StretchPerformance()
+	{
+		InitializeComponent();
+
+		m_running = false;
+
+        m_elapsedTime = TimeSpan.FromSeconds(10); //Starting at 30 seconds
+        
+		var dispatcher = Application.Current.Dispatcher;
+		m_timer = dispatcher.CreateTimer();
+		m_timer.Interval = TimeSpan.FromSeconds(1);
+		m_timer.Tick += TimerClick;
+
+	}
+
+	private void TimerClick(object sender, EventArgs e)
+	{
+		m_elapsedTime = m_elapsedTime.Subtract(TimeSpan.FromSeconds(1));
+		TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
+		if (m_elapsedTime == TimeSpan.Zero)
+		{
+			//Stop the timer
+			StartTimer(sender, e);
+
+			ResetTimer();
+
+			//Update colors/points of muscle groups
+			ProgressBar.Fill = new SolidColorBrush(Colors.Green);
+		}
+	}
+
+	private void StartTimer(object sender, EventArgs e)
+	{
+		//Start Stop the timer.
+		if (!m_running)
+		{
+			m_timer.Start();
+			StartStopButton.Text = "Stop Timer";
+		}
+		if (m_running)
+		{
+			m_timer.Stop();
+			StartStopButton.Text = "Start Timer";
+		}
+		m_running = !m_running;
+	}
+
+	private void ResetTimer()
+	{
+		//Reset timer
+		m_elapsedTime = TimeSpan.FromSeconds(10);
+        TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
+    }
+}

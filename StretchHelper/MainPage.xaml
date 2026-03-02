@@ -11,9 +11,6 @@
                FontSize="Header"
                TextColor="DeepSkyBlue"
                 Grid.Row="1"/>
-        <Label Text = "Timer"
-               FontSize="Medium"
-               x:Name="TimeNow"/>
         <Button Text="Performance"
                 Grid.Row="2"
                 Clicked="NavToStretchList"

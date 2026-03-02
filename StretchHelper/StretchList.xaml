@@ -3,12 +3,55 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StretchHelper.StretchList"
              Title="StretchList">
-    <VerticalStackLayout Margin="25"
-                         Spacing="10">
-        <Label  Text="Go Stretch!"
-                VerticalOptions="Center" 
+    <ScrollView>
+        <VerticalStackLayout
+            Margin="10"
+            Padding="10"
+            HorizontalOptions="CenterAndExpand">
+            <Label Text="Stretch List"
+                   HorizontalOptions="Center"/>
+            <Label
+                Text="Neck" 
                 HorizontalOptions="Center"/>
-        <Button Text="Hamstring Stretch"
+            <Button
+                Text="Chin Tuck"
                 Clicked="NavToStretch"/>
-    </VerticalStackLayout>
+            <Label
+                Text="Arms" 
+                HorizontalOptions="Center"/>
+            <Button
+                Text="Cross Neck"
+                Clicked="NavToStretch"/>
+            <Label
+                Text="Torso" 
+                HorizontalOptions="Center"/>
+            <Button
+                Text="Cobra Pose"
+                Clicked="NavToStretch"/>
+            <Label
+                Text="Back" 
+                HorizontalOptions="Center"/>
+            <Button
+                Text="Child's Pose"
+                Clicked="NavToStretch"/>
+            <Label
+                Text="Upper Leg/Front" 
+                HorizontalOptions="Center"/>
+            <Button
+                Text="Standing Quad Pull"
+                Clicked="NavToStretch"/>
+            <Label
+                Text="Upper Leg/Rear" 
+                HorizontalOptions="Center"/>
+            <Button
+                Text="Hamstring Stretch"
+                Clicked="NavToStretch"/>
+            <Label
+                Text="Lower Leg" 
+                HorizontalOptions="Center"/>
+            <Button
+                Text="Wall Push/Soleus"
+                Clicked="NavToStretch"/>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

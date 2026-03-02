@@ -14,12 +14,11 @@ public partial class StretchPerformance : ContentPage
 		m_running = false;
 
         m_elapsedTime = TimeSpan.FromSeconds(10); //Starting at 30 seconds
-        
-		var dispatcher = Application.Current.Dispatcher;
+
+        IDispatcher dispatcher = Application.Current.Dispatcher;
 		m_timer = dispatcher.CreateTimer();
 		m_timer.Interval = TimeSpan.FromSeconds(1);
 		m_timer.Tick += TimerClick;
-
 	}
 
 	private void TimerClick(object sender, EventArgs e)

@@ -1,4 +1,5 @@
 using Microsoft.Maui.Dispatching;
+using StretchHelper.Classes;
 namespace StretchHelper;
 
 public partial class StretchPerformance : ContentPage
@@ -7,13 +8,18 @@ public partial class StretchPerformance : ContentPage
 	private IDispatcherTimer m_timer;
 	private TimeSpan m_elapsedTime;
 	private bool m_running;
-	public StretchPerformance()
+
+	//Setup body
+	private readonly Body m_body;
+	public StretchPerformance(Body body)
 	{
 		InitializeComponent();
+		m_body = body;
 
 		m_running = false;
 
-        m_elapsedTime = TimeSpan.FromSeconds(10); //Starting at 30 seconds
+		//TODO: This value will be determined by a setting
+        m_elapsedTime = TimeSpan.FromSeconds(10); //Starting at 10 seconds
 
         IDispatcher dispatcher = Application.Current.Dispatcher;
 		m_timer = dispatcher.CreateTimer();
@@ -28,7 +34,7 @@ public partial class StretchPerformance : ContentPage
 		if (m_elapsedTime == TimeSpan.Zero)
 		{
 			//Stop the timer
-			StartTimer(sender, e);
+			StartTimer();
 
 			ResetTimer();
 
@@ -37,7 +43,7 @@ public partial class StretchPerformance : ContentPage
 		}
 	}
 
-	private void StartTimer(object sender, EventArgs e)
+	private void StartTimer()
 	{
 		//Start Stop the timer.
 		if (!m_running)

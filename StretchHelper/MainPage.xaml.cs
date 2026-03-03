@@ -1,10 +1,15 @@
-﻿namespace StretchHelper
+﻿using StretchHelper.Classes;
+using System.Xml;
+
+namespace StretchHelper
 {
     public partial class MainPage : ContentPage
     {
-        public MainPage()
+        private readonly Body m_body;
+        public MainPage(Body body)
         {
             InitializeComponent();
+            m_body = body;
         }
 
         private async void NavToStretchList(object sender, EventArgs e)

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using StretchHelper.Classes;
 
 namespace StretchHelper
 {
@@ -14,7 +15,9 @@ namespace StretchHelper
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
-
+            
+            //All pages that need muscleGroups get this instance
+            builder.Services.AddSingleton<Body>();
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif

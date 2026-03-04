@@ -8,7 +8,7 @@ namespace StretchHelper.Classes
 {
     internal class StretchNavData
     {
-        public string muscleGroupName { get; set; }
+        public string muscleGroupName { get; set; } = string.Empty;
         public bool isLeftRight { get; set; }
     }
 }

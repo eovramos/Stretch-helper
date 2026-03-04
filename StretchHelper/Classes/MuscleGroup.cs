@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace StretchHelper.Classes
 {
-    internal class MuslceGroup
+    internal class MuscleGroup
     {
         //data members
         public string m_name { get; }
@@ -16,7 +16,7 @@ namespace StretchHelper.Classes
 
 
         //constructors
-        public MuslceGroup(string name)
+        public MuscleGroup(string name)
         {
             m_name = name ?? throw new ArgumentNullException(nameof(name));
         }

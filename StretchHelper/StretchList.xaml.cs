@@ -19,14 +19,10 @@ public partial class StretchList : ContentPage
             await Shell.Current.GoToAsync( nameof(StretchPerformance),
                 new Dictionary<string, object>
                 {
-                    { nameof(StretchPerformance.muslceGroupName), navData.muscleGroupName }
+                    { nameof(StretchPerformance.muscleGroupName), navData.muscleGroupName },
                     { nameof(StretchPerformance.isLeftRight), navData.isLeftRight }
                 });
         }
 
-        {
-            string playerName = data.PlayerName;
-            string level = data.Level;
-        }
     }
 }

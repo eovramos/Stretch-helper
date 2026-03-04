@@ -1,16 +1,22 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="StretchHelper.MainPage">
-    <Grid RowDefinitions="Auto, Auto"
-          Padding="10">
-        <Label Text="Home PH"
-               FontSize="Header"
-               TextColor="DeepSkyBlue"
-                Grid.Row="1"/>
+             x:Class="StretchHelper.MainPage"
+             BackgroundColor="{StaticResource Background}">
+    <VerticalStackLayout
+        Padding="32"
+        Spacing="8"
+        VerticalOptions="Center">
+        <Label Text="StretchHelper"
+               FontSize="32"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="{StaticResource Primary}"/>
+        <Label Text="Let's get moving."
+               HorizontalOptions="Center"
+               TextColor="{StaticResource TextSecondary}"/>
         <Button Text="Performance"
-                Grid.Row="2"
                 Clicked="NavToStretchList"
-                HeightRequest="100"/>
-    </Grid>
+                Margin="0,24,0,0"/>
+    </VerticalStackLayout>
 </ContentPage>

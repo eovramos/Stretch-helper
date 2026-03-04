@@ -37,19 +37,20 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 		m_phase = StretchPhase.Left;
 
 		//TODO: This value will be determined by a setting
-        m_elapsedTime = TimeSpan.FromSeconds(10); //Starting at 10 seconds
+        m_elapsedTime = TimeSpan.FromSeconds(3); //Starting at 10 seconds
+        TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
 
         IDispatcher dispatcher = Application.Current!.Dispatcher;
 		m_timer = dispatcher.CreateTimer();
 		m_timer.Interval = TimeSpan.FromSeconds(1);
         m_timer.Tick += TimerClick;
-	}
+    }
 
 	private void TimerClick(object? sender, EventArgs e)
 	{
 		m_elapsedTime = m_elapsedTime.Subtract(TimeSpan.FromSeconds(1));
 		TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
-		if (m_elapsedTime == TimeSpan.Zero)
+		if (m_elapsedTime <= TimeSpan.Zero)
 		{
 			HandlePhaseComplete();
 		}
@@ -61,6 +62,7 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 		m_running = false;
 		ResetTimer();
 
+		//Either shift to from left to right OR stretch complete
 		if (isLeftRight && m_phase == StretchPhase.Left)
 		{
 			// Transition to Right — wait for user button press
@@ -71,7 +73,7 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 		else
 		{
 			// Non-bilateral OR right side just finished → complete
-			ProgressBar.Fill = new SolidColorBrush(Colors.Green);
+			ProgressBar.BackgroundColor = Color.FromArgb("#2E7D32");
 			StartStopButton.Text = "Complete!";
 			StartStopButton.IsEnabled = false;
 			m_body.AddPoints(muscleGroupName, 1);
@@ -83,12 +85,6 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 		//Start Stop the timer.
 		if (!m_running)
 		{
-			if (isLeftRight && m_phase == StretchPhase.Left)
-			{
-				SideLabel.IsVisible = true;
-				SideLabel.Text = "Left Side";
-			}
-
 			m_timer.Start();
 			StartStopButton.Text = "Stop Timer";
 		}
@@ -103,7 +99,18 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 	private void ResetTimer()
 	{
 		//Reset timer
-		m_elapsedTime = TimeSpan.FromSeconds(10);
+		m_elapsedTime = TimeSpan.FromSeconds(3);
         TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
     }
+	protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        if(isLeftRight)
+		{
+            SideLabel.IsVisible = true;
+            SideLabel.Text = "Left Side";
+        }
+    }
 }
+

@@ -5,14 +5,13 @@
              Title="StretchPerformance">
     <VerticalStackLayout Margin="10"
                          Spacing="6">
-        <Label  Text="Get Ready To Stretch!"
-                VerticalOptions="Center" 
+        <Label  Text="Get Ready To Stretch!" 
                 HorizontalOptions="Center" />
         <Rectangle x:Name="ProgressBar"
                    HeightRequest="100"
                    WidthRequest="150"
                    Fill="Red"
-                   HorizontalOptions="Start"/>
+                   HorizontalOptions="Center"/>
         <Label  x:Name="TimerLabel"
                 Text="00:10"/>
         <Button Text="Start timer"

@@ -2,6 +2,7 @@ using Microsoft.Maui.Dispatching;
 using StretchHelper.Classes;
 namespace StretchHelper;
 
+[QueryProperty(nameof(muscleGroupName), "MuscleGroup")]
 public partial class StretchPerformance : ContentPage
 {
 	//Setup Timer vairables
@@ -11,7 +12,11 @@ public partial class StretchPerformance : ContentPage
 
 	//Setup body
 	private readonly Body m_body;
-	public StretchPerformance(Body body)
+	public string muscleGroupName { get; private set; }
+	public bool isLeftRight { get; private set; }
+	
+
+    public StretchPerformance(Body body)
 	{
 		InitializeComponent();
 		m_body = body;
@@ -24,7 +29,7 @@ public partial class StretchPerformance : ContentPage
         IDispatcher dispatcher = Application.Current.Dispatcher;
 		m_timer = dispatcher.CreateTimer();
 		m_timer.Interval = TimeSpan.FromSeconds(1);
-		m_timer.Tick += TimerClick;
+        m_timer.Tick += TimerClick;
 	}
 
 	private void TimerClick(object sender, EventArgs e)
@@ -34,7 +39,7 @@ public partial class StretchPerformance : ContentPage
 		if (m_elapsedTime == TimeSpan.Zero)
 		{
 			//Stop the timer
-			StartTimer();
+			StartTimer(sender, e);
 
 			ResetTimer();
 
@@ -43,7 +48,7 @@ public partial class StretchPerformance : ContentPage
 		}
 	}
 
-	private void StartTimer()
+	private void StartTimer(object sender, EventArgs e)
 	{
 		//Start Stop the timer.
 		if (!m_running)

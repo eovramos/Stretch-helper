@@ -1,57 +1,71 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:StretchHelper.Classes"
              x:Class="StretchHelper.StretchList"
              Title="StretchList">
     <ScrollView>
         <VerticalStackLayout
             Margin="10"
             Padding="10"
-            HorizontalOptions="CenterAndExpand">
-            <Label Text="Stretch List"
-                   HorizontalOptions="Center"/>
+            HorizontalOptions="Center">
+            <Label 
+                Text="Stretch List"
+                HorizontalOptions="Center"/>
             <Label
                 Text="Neck" 
                 HorizontalOptions="Center"/>
             <Button
                 Text="Chin Tuck"
-                Clicked="NavToStretch"/>
+                Clicked="NavToStretch">
+                <Button.CommandParameter>
+                    <models:StretchNavData 
+                        muscleGroupName = "Neck"
+                        isLeftRight="False"/>
+                </Button.CommandParameter>
+            </Button>
             <Label
                 Text="Arms" 
                 HorizontalOptions="Center"/>
             <Button
                 Text="Cross Neck"
-                Clicked="NavToStretch"/>
+                Clicked="NavToStretch"
+                CommandParameter="Arms"/>
             <Label
                 Text="Torso" 
                 HorizontalOptions="Center"/>
             <Button
                 Text="Cobra Pose"
-                Clicked="NavToStretch"/>
+                Clicked="NavToStretch"
+                CommandParameter="Torso"/>
             <Label
                 Text="Back" 
                 HorizontalOptions="Center"/>
             <Button
                 Text="Child's Pose"
-                Clicked="NavToStretch"/>
+                Clicked="NavToStretch"
+                CommandParameter="Back"/>
             <Label
                 Text="Upper Leg/Front" 
                 HorizontalOptions="Center"/>
             <Button
                 Text="Standing Quad Pull"
-                Clicked="NavToStretch"/>
+                Clicked="NavToStretch"
+                CommandParameter="Upper Leg F"/>
             <Label
                 Text="Upper Leg/Rear" 
                 HorizontalOptions="Center"/>
             <Button
                 Text="Hamstring Stretch"
-                Clicked="NavToStretch"/>
+                Clicked="NavToStretch"
+                CommandParameter="Upper Leg R"/>
             <Label
                 Text="Lower Leg" 
                 HorizontalOptions="Center"/>
             <Button
                 Text="Wall Push/Soleus"
-                Clicked="NavToStretch"/>
+                Clicked="NavToStretch"
+                CommandParameter="Lower Leg"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

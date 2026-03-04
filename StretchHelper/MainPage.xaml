@@ -2,11 +2,8 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StretchHelper.MainPage">
-
-    <Grid RowDefinitions="100, Auto, *"
-          ColumnDefinitions="Auto"
+    <Grid RowDefinitions="Auto, Auto"
           Padding="10">
-
         <Label Text="Home PH"
                FontSize="Header"
                TextColor="DeepSkyBlue"
@@ -16,5 +13,4 @@
                 Clicked="NavToStretchList"
                 HeightRequest="100"/>
     </Grid>
-
 </ContentPage>

@@ -19,7 +19,7 @@ namespace StretchHelper.Classes
             m_muscle_groups["Back"] = new MuslceGroup("Back");
             m_muscle_groups["Arms"] = new MuslceGroup("Arms");
             m_muscle_groups["Upper Leg F"] = new MuslceGroup("Upper Leg F");
-            m_muscle_groups["Upper Leg B"] = new MuslceGroup("Upper Leg B");
+            m_muscle_groups["Upper Leg R"] = new MuslceGroup("Upper Leg R");
             m_muscle_groups["Lower Leg"] = new MuslceGroup("Lower Leg");
         }
 

@@ -5,7 +5,7 @@ namespace StretchHelper
 {
     public partial class MainPage : ContentPage
     {
-        private readonly Body m_body;
+        private Body m_body;
         public MainPage(Body body)
         {
             InitializeComponent();

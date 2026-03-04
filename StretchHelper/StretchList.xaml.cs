@@ -12,6 +12,21 @@ public partial class StretchList : ContentPage
 
     private async void NavToStretch(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("StretchPerformance");
+        //Check and cast sender, check and store parameter
+        if (sender is Button button &&
+            button.CommandParameter is StretchNavData navData)
+        {
+            await Shell.Current.GoToAsync( nameof(StretchPerformance),
+                new Dictionary<string, object>
+                {
+                    { nameof(StretchPerformance.muslceGroupName), navData.muscleGroupName }
+                    { nameof(StretchPerformance.isLeftRight), navData.isLeftRight }
+                });
+        }
+
+        {
+            string playerName = data.PlayerName;
+            string level = data.Level;
+        }
     }
 }

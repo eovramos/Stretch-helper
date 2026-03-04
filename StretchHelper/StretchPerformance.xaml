@@ -28,7 +28,7 @@
                Style="{StaticResource HeroTimer}"/>
         <Button Text="Start timer"
                 x:Name="StartStopButton"
-                Clicked="StartTimer"
+                Clicked="StartStopTimer_Click"
                 Margin="0,8,0,0"/>
     </VerticalStackLayout>
 </ContentPage>

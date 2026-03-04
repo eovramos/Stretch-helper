@@ -10,7 +10,7 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 	private bool m_running;
 
 	//Bilateral stretch support
-	private enum StretchPhase { Left, Right, Done }
+	private enum StretchPhase { Left, Change, Done }
 	private StretchPhase m_phase;
 
 	//Setup body
@@ -52,35 +52,51 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 		TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
 		if (m_elapsedTime <= TimeSpan.Zero)
 		{
-			HandlePhaseComplete();
+			TimerExpired();
 		}
 	}
 
-	private void HandlePhaseComplete()
+	private void TimerExpired()
 	{
 		m_timer.Stop();
 		m_running = false;
-		ResetTimer();
 
-		//Either shift to from left to right OR stretch complete
-		if (isLeftRight && m_phase == StretchPhase.Left)
+		//Check for done
+		if (!isLeftRight || m_phase == StretchPhase.Done)
 		{
-			// Transition to Right — wait for user button press
-			m_phase = StretchPhase.Right;
-			SideLabel.Text = "Right Side";
-			StartStopButton.Text = "Start Right Side";
-		}
-		else
-		{
-			// Non-bilateral OR right side just finished → complete
-			ProgressBar.BackgroundColor = Color.FromArgb("#2E7D32");
-			StartStopButton.Text = "Complete!";
-			StartStopButton.IsEnabled = false;
-			m_body.AddPoints(muscleGroupName, 1);
-		}
+            //User setting handles
+            ResetTimer(3);
+            // Non-bilateral OR right side just finished → complete
+            ProgressBar.BackgroundColor = Color.FromArgb("#2E7D32");
+            StartStopButton.Text = "Complete!";
+            StartStopButton.IsEnabled = false;
+            m_body.AddPoints(muscleGroupName, 1);
+        }
+        else if (m_phase == StretchPhase.Left)
+        {
+            //Changover time
+            ResetTimer(2);
+            //Transition to Right — wait for user button press
+            StartStopButton.IsEnabled = false;
+            SideLabel.Text = "Changing over..";
+            StartStopButton.Text = "Changing over..";
+            m_phase = StretchPhase.Change;
+            m_timer.Start();
+            m_running = true;
+        }
+		else //LR true and not first time through
+        {
+            //User Setting handles
+            ResetTimer(3);
+            StartStopButton.IsEnabled = true;
+            SideLabel.Text = "Right Side";
+            StartStopButton.Text = "Stop Timer";
+			m_phase = StretchPhase.Done;
+            m_timer.Start();
+            m_running = true;
+        }
 	}
-
-	private void StartTimer(object sender, EventArgs e)
+	private void StartStopTimer_Click(object sender, EventArgs e)
 	{
 		//Start Stop the timer.
 		if (!m_running)
@@ -95,11 +111,10 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 		}
 		m_running = !m_running;
 	}
-
-	private void ResetTimer()
+	private void ResetTimer(int seconds)
 	{
 		//Reset timer
-		m_elapsedTime = TimeSpan.FromSeconds(3);
+		m_elapsedTime = TimeSpan.FromSeconds(seconds);
         TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
     }
 	protected override void OnAppearing()

@@ -3,20 +3,35 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StretchHelper.MainPage"
              BackgroundColor="{StaticResource Background}">
-    <VerticalStackLayout
-        Padding="32"
-        Spacing="8"
-        VerticalOptions="Center">
-        <Label Text="StretchHelper"
+    <Grid Padding="32"
+          RowSpacing="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Label Grid.Row="0"
+               Text="StretchHelper"
                FontSize="32"
                FontAttributes="Bold"
                HorizontalOptions="Center"
                TextColor="{StaticResource Primary}"/>
-        <Label Text="Let's get moving."
+        <BoxView Grid.Row="1"
+                 BackgroundColor="Red"
+                 Margin="0,16,0,16">
+                 <BoxView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBoxTapped" />
+                 </BoxView.GestureRecognizers>
+        </BoxView>
+        <Label Grid.Row="2"
+               Text="Let's get moving."
                HorizontalOptions="Center"
                TextColor="{StaticResource TextSecondary}"/>
-        <Button Text="Performance"
+        <Button Grid.Row="3"
+                Text="Performance"
                 Clicked="NavToStretchList"
                 Margin="0,24,0,0"/>
-    </VerticalStackLayout>
+    </Grid>
 </ContentPage>

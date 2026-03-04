@@ -25,6 +25,7 @@ namespace StretchHelper.Classes
 
         public void AddPoints(string name, int points)
         {
+            //NOTE: Listener would be here to update UI upon points being added
             m_muscle_groups[name].AddPoints(points);
         }
 

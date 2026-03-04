@@ -16,5 +16,10 @@ namespace StretchHelper
         {
             await Shell.Current.GoToAsync("StretchList");
         }
+        private async void OnBoxTapped(object sender, EventArgs e)
+        {
+            //TODO: Will need changed to feedback main upon
+            await Shell.Current.GoToAsync(nameof(FeedbackMain));
+        }
     }
 }

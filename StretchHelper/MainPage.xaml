@@ -7,7 +7,7 @@
           RowSpacing="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="300"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -18,11 +18,10 @@
                FontAttributes="Bold"
                HorizontalOptions="Center"
                TextColor="{StaticResource Primary}"/>
-        <WebView Source="model.svg"
-               Grid.Row="1"
-               HeightRequest="300"
-               Aspect="AspectFit"
-               x:Name="Model"/>
+        <WebView x:Name="Model"
+                 Grid.Row="1"
+                 HorizontalOptions="Fill"
+                 VerticalOptions="Fill"/>
         <Label Grid.Row="2"
                Text="Let's get moving."
                HorizontalOptions="Center"
@@ -31,5 +30,11 @@
                 Text="Performance"
                 Clicked="NavToStretchList"
                 Margin="0,24,0,0"/>
+        <!--TO BE REMOVED LATER-->
+        <Button Grid.Row="4"
+                Text="Toggle Color"
+                Clicked="ToggleModelColor"
+                VerticalOptions="Start"
+                Margin="0,8,0,0"/>
     </Grid>
 </ContentPage>

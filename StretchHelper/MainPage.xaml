@@ -20,7 +20,11 @@
                HorizontalOptions="Center"
                TextColor="{StaticResource Primary}"/>
         <views:Model x:Name="SVG"
-                     Grid.Row="1"/>
+                     Grid.Row="1">
+            <views:Model.GestureRecognizers>
+                <TapGestureRecognizer Tapped="NavToFeedbackMain"/>
+            </views:Model.GestureRecognizers>
+        </views:Model>
         <Label Grid.Row="2"
                Text="Let's get moving."
                HorizontalOptions="Center"

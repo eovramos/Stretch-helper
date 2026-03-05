@@ -6,6 +6,14 @@ public partial class FeedbackMain : ContentPage
 	{
 		InitializeComponent();
 	}
+    //Load 3 svg's, D/W/M
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        DailySVG.LoadSVG();
+        WeeklySVG.LoadSVG();
+        MonthlySVG.LoadSVG();
+    }
     private async void NavToDetailPage(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(FeedbackDetailed));

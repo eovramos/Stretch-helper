@@ -8,4 +8,9 @@ public partial class FeedbackDetailed : ContentPage
 	{
 		InitializeComponent();
 	}
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        SVG.LoadSVG();
+    }
 }

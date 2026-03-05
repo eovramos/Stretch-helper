@@ -2,11 +2,24 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StretchHelper.FeedbackDetailed"
+             xmlns:views="clr-namespace:StretchHelper.Views"
              Title="FeedbackDetailed">
-    <VerticalStackLayout>
-        <Label 
-            Text="DWM Model Detail Page"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid Padding="32"
+          RowSpacing="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Label Text="DWM Model Detail Page"
+               VerticalOptions="Center" 
+               HorizontalOptions="Center"
+               Grid.Row="0"/>
+        <views:Model x:Name="SVG"
+                     Grid.Row="1"/>
+        <Label Text="Progress: 0%"
+               VerticalOptions="Center" 
+               HorizontalOptions="Center"
+               Grid.Row="2"/>
+    </Grid>
 </ContentPage>

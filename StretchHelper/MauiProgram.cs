@@ -19,11 +19,11 @@ namespace StretchHelper
             builder.Services.AddSingleton<Body>();
             //NOTE: Possible candidate for singleton is the "bubble" or the body model.
             //If the page requires body (or any other dependency), register it
-            builder.Services.AddTransient<MainPage>();
+            builder.Services.AddSingleton<MainPage>();
             builder.Services.AddTransient<StretchList>();
             builder.Services.AddTransient<StretchPerformance>();
-            builder.Services.AddTransient<FeedbackMain>();
-            builder.Services.AddTransient<FeedbackDetailed>();
+            builder.Services.AddSingleton<FeedbackMain>();
+            builder.Services.AddSingleton<FeedbackDetailed>();
 
 #if DEBUG
             builder.Logging.AddDebug();

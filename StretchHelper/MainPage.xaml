@@ -7,7 +7,7 @@
           RowSpacing="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -18,13 +18,11 @@
                FontAttributes="Bold"
                HorizontalOptions="Center"
                TextColor="{StaticResource Primary}"/>
-        <BoxView Grid.Row="1"
-                 BackgroundColor="Red"
-                 Margin="0,16,0,16">
-                 <BoxView.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnBoxTapped" />
-                 </BoxView.GestureRecognizers>
-        </BoxView>
+        <WebView Source="model.svg"
+               Grid.Row="1"
+               HeightRequest="300"
+               Aspect="AspectFit"
+               x:Name="Model"/>
         <Label Grid.Row="2"
                Text="Let's get moving."
                HorizontalOptions="Center"

@@ -2,23 +2,33 @@ namespace StretchHelper.Views;
 
 public partial class Model : ContentView
 {
+    private bool m_isHighlighted = false;
+
     public Model()
     {
         InitializeComponent();
     }
-    
+
     // Called in OnAppearing() to load the SVG into the WebView.
     public void LoadSVG()
     {
         SVG_Image.Source = new HtmlWebViewSource { Html = html };
     }
 
-    //// Change the fill color of any SVG element by its id.
-    //public async Task SetBodyColor(string elementId, string hexColor)
-    //{
-    //    await SVG_Image.EvaluateJavaScriptAsync(
-    //        $"document.getElementById('{elementId}').style.fill='{hexColor}'");
-    //}
+    // Toggles the whole body between black and the primary orange.
+    public async Task ToggleColor()
+    {
+        m_isHighlighted = !m_isHighlighted;
+        string color = m_isHighlighted ? "#C62828" : "#2E7D32";
+        await SetBodyColor("body", color);
+    }
+
+    // Change the fill color of any SVG element by its id.
+    public async Task SetBodyColor(string elementId, string hexColor)
+    {
+        await SVG_Image.EvaluateJavaScriptAsync(
+            $"document.getElementById('{elementId}').style.fill='{hexColor}'");
+    }
 
     private static string html = @"<!DOCTYPE html>
 <html>
@@ -33,7 +43,7 @@ public partial class Model : ContentView
     <body>
         <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 206.326 206.326'>
         <g opacity='0.86875'>
-            <path id='body' fill='#000000' d='M104.265,117.959c-0.304,3.58,2.126,22.529,3.38,29.959
+            <path id='body' fill='#000000' stroke='#000000' stroke-width='1.5' d='M104.265,117.959c-0.304,3.58,2.126,22.529,3.38,29.959
                 c0.597,3.52,2.234,9.255,1.645,12.3c-0.841,4.244-1.084,9.736-0.621,12.934
                 c0.292,1.942,1.211,10.899-0.104,14.175c-0.688,1.718-1.949,10.522-1.949,10.522
                 c-3.285,8.294-1.431,7.886-1.431,7.886c1.017,1.248,2.759,0.098,2.759,0.098

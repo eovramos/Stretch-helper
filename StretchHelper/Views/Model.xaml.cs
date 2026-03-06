@@ -1,9 +1,29 @@
+using StretchHelper.Classes;
+
 namespace StretchHelper.Views;
 
 public partial class Model : ContentView
 {
     private bool m_isHighlighted = false;
     private bool m_svgLoaded = false;
+    private bool m_webViewReady = false;
+
+    // Stored when ApplyColors is called before the WebView has finished loading.
+    private Body? m_pendingBody = null;
+    private PointPeriod m_pendingPeriod;
+
+    // Maps each muscle group name to the SVG element IDs it controls.
+    // No current rendering of Upper Leg Rear and Back.
+    private static readonly Dictionary<string, string[]> s_muscleToElements = new()
+    {
+        { "Neck", new[] { "neck" } },
+        { "Arms", new[] { "rightArm", "leftArm" } },
+        { "Torso", new[] { "torso" } },
+        { "Upper Leg F", new[] { "upperLegF" } },
+        { "Lower Leg", new[] { "rightLeg", "leftLeg" } },
+        { "Upper Leg R", new string[] { } },
+        { "Back", new string[] { } },
+    };
 
     public Model()
     {
@@ -13,9 +33,52 @@ public partial class Model : ContentView
     // Called in OnAppearing() to load the SVG into the WebView.
     public void LoadSVG()
     {
+        //SVG Only renders once for most pages, saves time
         if (m_svgLoaded) return;
         m_svgLoaded = true;
+
+        //First step in guarding against applying colors on an svg not rendered
+        SVG_Image.Navigated += OnWebViewNavigated;
         SVG_Image.Source = new HtmlWebViewSource { Html = html };
+    }
+
+    // Fires once when the WebView finishes loading the HTML for the first time.
+    private async void OnWebViewNavigated(object? sender, WebNavigatedEventArgs e)
+    {
+        //Takes off the guard as it should only execute once.
+        SVG_Image.Navigated -= OnWebViewNavigated;
+        m_webViewReady = true;
+
+        //Guard against a no body to update
+        if (m_pendingBody != null)
+        {
+            await ApplyColorsInternal(m_pendingBody, m_pendingPeriod);
+            m_pendingBody = null;
+        }
+    }
+
+    // Called in OnAppearing() of all pages to color each muscle group from Body's point data.
+    public async Task ApplyColors(Body body, PointPeriod period)
+    {
+        if (!m_webViewReady)
+        {
+            // WebView is still loading — store and apply once it's ready.
+            m_pendingBody   = body;
+            m_pendingPeriod = period;
+            return;
+        }
+        await ApplyColorsInternal(body, period);
+    }
+
+    //Helper function that actually applies colors
+    private async Task ApplyColorsInternal(Body body, PointPeriod period)
+    {
+        foreach (var entry in s_muscleToElements)
+        {
+            string color = body.GetColor(entry.Key, period);
+            foreach (string id in entry.Value)
+                await SetBodyColor(id, color);
+        }
     }
 
     // Toggles the whole body between red and green.

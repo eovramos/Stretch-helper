@@ -1,3 +1,4 @@
+using StretchHelper.Classes;
 namespace StretchHelper.Views;
 
 public partial class DraggableBubble : ContentView
@@ -12,6 +13,13 @@ public partial class DraggableBubble : ContentView
     public void LoadSVG()
     {
         model.LoadSVG();
+    }
+
+    //Pass Through method for when the bubble is rendered and colors are being applied.
+    //TODO: Add Body references and injection
+    public async Task ApplyColors(Body body, PointPeriod period)
+    {
+        await model.ApplyColors(body, period);
     }
 
     private void OnBubbleDragged(object sender, PanUpdatedEventArgs args)

@@ -12,10 +12,11 @@ namespace StretchHelper
             m_body = body;
         }
 
-        protected override void OnAppearing()
+        protected override async void OnAppearing()
         {
             base.OnAppearing();
             SVG.LoadSVG();
+            await SVG.ApplyColors(m_body, PointPeriod.Daily);
         }
 
         private async void NavToStretchList(object sender, EventArgs e)

@@ -10,10 +10,11 @@ public partial class StretchList : ContentPage
 		InitializeComponent();
         m_body = body;
 	}
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
         ModelBubble.LoadSVG();
+        await ModelBubble.ApplyColors(m_body, PointPeriod.Daily);
     }
     private async void NavToStretch(object sender, EventArgs e)
     {

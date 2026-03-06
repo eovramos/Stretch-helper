@@ -1,16 +1,20 @@
-using Windows.Graphics.Printing3D;
+using StretchHelper.Classes;
 
 namespace StretchHelper;
 
 public partial class FeedbackDetailed : ContentPage
 {
-	public FeedbackDetailed()
+    private readonly Body m_body;
+
+	public FeedbackDetailed(Body body)
 	{
 		InitializeComponent();
+        m_body = body;
 	}
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
         SVG.LoadSVG();
+        await SVG.ApplyColors(m_body, PointPeriod.Daily);
     }
 }

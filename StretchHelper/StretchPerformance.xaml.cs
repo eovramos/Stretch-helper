@@ -37,7 +37,7 @@ public void ApplyQueryAttributes(IDictionary<string, object> query)
 		m_running = false;
 		m_phase = StretchPhase.Left;
 
-		//TODO: This value will be determined by a setting
+		//TODO: This value will be determined by a setting later
         m_elapsedTime = TimeSpan.FromSeconds(3); //Starting at 10 seconds
         TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
 
@@ -118,10 +118,11 @@ public void ApplyQueryAttributes(IDictionary<string, object> query)
 		m_elapsedTime = TimeSpan.FromSeconds(seconds);
         TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
     }
-	protected override void OnAppearing()
+	protected override async void OnAppearing()
     {
         base.OnAppearing();
 		ModelBubble.LoadSVG();
+        await ModelBubble.ApplyColors(m_body, PointPeriod.Daily);
 
         if(isLeftRight)
 		{

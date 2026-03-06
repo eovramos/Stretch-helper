@@ -10,12 +10,13 @@ public partial class DraggableBubble : ContentView
     }
 
     public void LoadSVG()
-    { 
-        model.LoadSVG(); 
+    {
+        model.LoadSVG();
     }
 
     private void OnBubbleDragged(object sender, PanUpdatedEventArgs args)
     {
+        //Based on the bubble moving
         switch (args.StatusType)
         {
             case GestureStatus.Started:
@@ -26,6 +27,30 @@ public partial class DraggableBubble : ContentView
                 TranslationX = m_startX + args.TotalX;
                 TranslationY = m_startY + args.TotalY;
                 break;
+            case GestureStatus.Completed:
+                SnapToEdge();
+                break;
+        }
+    }
+
+    //Needs async as the "snap back" action needs to complete
+    private async void SnapToEdge()
+    {
+        //This refers to contentview of encompasing xaml
+        double screenWidth = this.Width;
+        double bubbleWidth = Bubble.Width;
+        double middle = screenWidth / 2;
+        double bubbleCenter = TranslationX + bubbleWidth / 2;
+
+        if (bubbleCenter < middle)
+        {
+            // Snap left
+            await this.TranslateTo(0, TranslationY, 200);
+        }
+        else
+        {
+            // Snap right
+            await this.TranslateTo(screenWidth - bubbleWidth, TranslationY, 200);
         }
     }
 }

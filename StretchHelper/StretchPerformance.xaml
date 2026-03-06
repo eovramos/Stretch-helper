@@ -2,33 +2,37 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StretchHelper.StretchPerformance"
+             xmlns:views="clr-namespace:StretchHelper.Views"
              Title="StretchPerformance"
              BackgroundColor="{StaticResource Background}">
-    <VerticalStackLayout Margin="10"
+    <Grid>
+        <VerticalStackLayout Margin="10"
                          Spacing="6">
-        <Label Text="Get Ready To Stretch!"
+            <Label Text="Get Ready To Stretch!"
                HorizontalOptions="Center"
                FontSize="22"
                FontAttributes="Bold"
                Margin="0,24,0,0"/>
-        <Label x:Name="SideLabel"
+            <Label x:Name="SideLabel"
                HorizontalOptions="Center"
                IsVisible="False"
                FontSize="18"
                TextColor="{StaticResource Secondary}"
                FontAttributes="Bold"/>
-        <Border x:Name="ProgressBar"
+            <Border x:Name="ProgressBar"
                 HeightRequest="120"
                 WidthRequest="120"
                 StrokeShape="RoundRectangle 60"
                 BackgroundColor="{StaticResource Danger}"
                 HorizontalOptions="Center"
                 Margin="0,16"/>
-        <Label x:Name="TimerLabel"
+            <Label x:Name="TimerLabel"
                Style="{StaticResource HeroTimer}"/>
-        <Button Text="Start timer"
+            <Button Text="Start timer"
                 x:Name="StartStopButton"
                 Clicked="StartStopTimer_Click"
                 Margin="0,8,0,0"/>
-    </VerticalStackLayout>
+        </VerticalStackLayout>
+        <views:DraggableBubble x:Name="ModelBubble"/>
+    </Grid>
 </ContentPage>

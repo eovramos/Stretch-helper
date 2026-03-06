@@ -4,12 +4,17 @@ namespace StretchHelper;
 public partial class StretchList : ContentPage
 {
     private readonly Body m_body;
+
 	public StretchList(Body body)
 	{
 		InitializeComponent();
         m_body = body;
 	}
-
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        ModelBubble.LoadSVG();
+    }
     private async void NavToStretch(object sender, EventArgs e)
     {
         //Check and cast sender, check and store parameter
@@ -23,6 +28,5 @@ public partial class StretchList : ContentPage
                     { nameof(StretchPerformance.isLeftRight), navData.isLeftRight }
                 });
         }
-
     }
 }

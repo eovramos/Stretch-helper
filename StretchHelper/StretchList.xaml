@@ -3,115 +3,119 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:StretchHelper.Classes"
              x:Class="StretchHelper.StretchList"
+             xmlns:views="clr-namespace:StretchHelper.Views"
              Title="StretchList"
              BackgroundColor="{StaticResource Background}">
-    <ScrollView>
-        <VerticalStackLayout
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout
             Margin="10"
             Padding="10"
             Spacing="4"
             HorizontalOptions="Center">
-            <Label
+                <Label
                 Text="Stretch List"
                 HorizontalOptions="Center"/>
-            <Label
+                <Label
                 Text="Neck"
                 HorizontalOptions="Center"
                 Style="{StaticResource SectionHeader}"/>
-            <Button
+                <Button
                 Text="Chin Tuck"
                 Clicked="NavToStretch"
                 Margin="0,0,0,8">
-                <Button.CommandParameter>
-                    <models:StretchNavData
+                    <Button.CommandParameter>
+                        <models:StretchNavData
                         muscleGroupName = "Neck"
                         isLeftRight="False"/>
-                </Button.CommandParameter>
-            </Button>
-            <Label
+                    </Button.CommandParameter>
+                </Button>
+                <Label
                 Text="Arms"
                 HorizontalOptions="Center"
                 Style="{StaticResource SectionHeader}"/>
-            <Button
+                <Button
                 Text="Cross Neck"
                 Clicked="NavToStretch"
                 Margin="0,0,0,8">
-                <Button.CommandParameter>
-                    <models:StretchNavData
+                    <Button.CommandParameter>
+                        <models:StretchNavData
                         muscleGroupName = "Arms"
                         isLeftRight="True"/>
-                </Button.CommandParameter>
-            </Button>
-            <Label
+                    </Button.CommandParameter>
+                </Button>
+                <Label
                 Text="Torso"
                 HorizontalOptions="Center"
                 Style="{StaticResource SectionHeader}"/>
-            <Button
+                <Button
                 Text="Cobra Pose"
                 Clicked="NavToStretch"
                 Margin="0,0,0,8">
-                <Button.CommandParameter>
-                    <models:StretchNavData
+                    <Button.CommandParameter>
+                        <models:StretchNavData
                         muscleGroupName = "Torso"
                         isLeftRight="False"/>
-                </Button.CommandParameter>
-            </Button>
-            <Label
+                    </Button.CommandParameter>
+                </Button>
+                <Label
                 Text="Back"
                 HorizontalOptions="Center"
                 Style="{StaticResource SectionHeader}"/>
-            <Button
+                <Button
                 Text="Child's Pose"
                 Clicked="NavToStretch"
                 Margin="0,0,0,8">
-                <Button.CommandParameter>
-                    <models:StretchNavData
+                    <Button.CommandParameter>
+                        <models:StretchNavData
                         muscleGroupName = "Back"
                         isLeftRight="False"/>
-                </Button.CommandParameter>
-            </Button>
-            <Label
+                    </Button.CommandParameter>
+                </Button>
+                <Label
                 Text="Upper Leg/Front"
                 HorizontalOptions="Center"
                 Style="{StaticResource SectionHeader}"/>
-            <Button
+                <Button
                 Text="Standing Quad Pull"
                 Clicked="NavToStretch"
                 Margin="0,0,0,8">
-                <Button.CommandParameter>
-                    <models:StretchNavData
+                    <Button.CommandParameter>
+                        <models:StretchNavData
                         muscleGroupName = "Upper Leg F"
                         isLeftRight="True"/>
-                </Button.CommandParameter>
-            </Button>
-            <Label
+                    </Button.CommandParameter>
+                </Button>
+                <Label
                 Text="Upper Leg/Rear"
                 HorizontalOptions="Center"
                 Style="{StaticResource SectionHeader}"/>
-            <Button
+                <Button
                 Text="Hamstring Stretch"
                 Clicked="NavToStretch"
                 Margin="0,0,0,8">
-                <Button.CommandParameter>
-                    <models:StretchNavData
+                    <Button.CommandParameter>
+                        <models:StretchNavData
                         muscleGroupName = "Upper Leg R"
                         isLeftRight="True"/>
-                </Button.CommandParameter>
-            </Button>
-            <Label
+                    </Button.CommandParameter>
+                </Button>
+                <Label
                 Text="Lower Leg"
                 HorizontalOptions="Center"
                 Style="{StaticResource SectionHeader}"/>
-            <Button
+                <Button
                 Text="Wall Push/Soleus"
                 Clicked="NavToStretch"
                 Margin="0,0,0,8">
-                <Button.CommandParameter>
-                    <models:StretchNavData
+                    <Button.CommandParameter>
+                        <models:StretchNavData
                         muscleGroupName = "Lower Leg"
                         isLeftRight="True"/>
-                </Button.CommandParameter>
-            </Button>
-        </VerticalStackLayout>
-    </ScrollView>
+                    </Button.CommandParameter>
+                </Button>
+            </VerticalStackLayout>
+        </ScrollView>
+        <views:DraggableBubble x:Name="ModelBubble"/>
+    </Grid>
 </ContentPage>

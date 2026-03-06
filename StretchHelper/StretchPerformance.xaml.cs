@@ -1,5 +1,6 @@
 using Microsoft.Maui.Dispatching;
 using StretchHelper.Classes;
+using Windows.Graphics.Printing3D;
 namespace StretchHelper;
 
 public partial class StretchPerformance : ContentPage, IQueryAttributable
@@ -18,7 +19,7 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 	public string muscleGroupName { get; private set; } = string.Empty;
 	public bool isLeftRight { get; private set; }
 
-	public void ApplyQueryAttributes(IDictionary<string, object> query)
+public void ApplyQueryAttributes(IDictionary<string, object> query)
 	{
 		if (query.TryGetValue(nameof(muscleGroupName), out var name))
 			muscleGroupName = (string)name;
@@ -120,6 +121,7 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 	protected override void OnAppearing()
     {
         base.OnAppearing();
+		ModelBubble.LoadSVG();
 
         if(isLeftRight)
 		{

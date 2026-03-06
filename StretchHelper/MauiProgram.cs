@@ -17,10 +17,9 @@ namespace StretchHelper
                 });
             //All pages that need muscleGroups get this instance
             builder.Services.AddSingleton<Body>();
-            //NOTE: Possible candidate for singleton is the "bubble" or the body model.
             //If the page requires body (or any other dependency), register it
             builder.Services.AddSingleton<MainPage>();
-            builder.Services.AddTransient<StretchList>();
+            builder.Services.AddSingleton<StretchList>();
             builder.Services.AddTransient<StretchPerformance>();
             builder.Services.AddSingleton<FeedbackMain>();
             builder.Services.AddSingleton<FeedbackDetailed>();

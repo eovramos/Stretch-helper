@@ -56,6 +56,7 @@ public partial class DraggableBubble : ContentView
 
     private async void OnBubbleDoubleTapped(object sender, EventArgs args)
     {
-        await Shell.Current.GoToAsync(nameof(FeedbackMain));
+        //Absolute route so hitting back doesn't take you to random stretching screens.
+        await Shell.Current.GoToAsync($"//MainPage/{nameof(FeedbackMain)}");
     }
 }

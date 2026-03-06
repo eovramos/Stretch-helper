@@ -26,7 +26,7 @@
                 Margin="0,0,0,8">
                     <Button.CommandParameter>
                         <models:StretchNavData
-                        muscleGroupName = "Neck"
+                        muscleGroupName="Neck"
                         isLeftRight="False"/>
                     </Button.CommandParameter>
                 </Button>
@@ -40,7 +40,7 @@
                 Margin="0,0,0,8">
                     <Button.CommandParameter>
                         <models:StretchNavData
-                        muscleGroupName = "Arms"
+                        muscleGroupName="Arms"
                         isLeftRight="True"/>
                     </Button.CommandParameter>
                 </Button>
@@ -54,7 +54,7 @@
                 Margin="0,0,0,8">
                     <Button.CommandParameter>
                         <models:StretchNavData
-                        muscleGroupName = "Torso"
+                        muscleGroupName="Torso"
                         isLeftRight="False"/>
                     </Button.CommandParameter>
                 </Button>
@@ -68,7 +68,7 @@
                 Margin="0,0,0,8">
                     <Button.CommandParameter>
                         <models:StretchNavData
-                        muscleGroupName = "Back"
+                        muscleGroupName="Back"
                         isLeftRight="False"/>
                     </Button.CommandParameter>
                 </Button>
@@ -82,7 +82,7 @@
                 Margin="0,0,0,8">
                     <Button.CommandParameter>
                         <models:StretchNavData
-                        muscleGroupName = "Upper Leg F"
+                        muscleGroupName="Upper Leg F"
                         isLeftRight="True"/>
                     </Button.CommandParameter>
                 </Button>
@@ -96,7 +96,7 @@
                 Margin="0,0,0,8">
                     <Button.CommandParameter>
                         <models:StretchNavData
-                        muscleGroupName = "Upper Leg R"
+                        muscleGroupName="Upper Leg R"
                         isLeftRight="True"/>
                     </Button.CommandParameter>
                 </Button>
@@ -110,7 +110,7 @@
                 Margin="0,0,0,8">
                     <Button.CommandParameter>
                         <models:StretchNavData
-                        muscleGroupName = "Lower Leg"
+                        muscleGroupName="Lower Leg"
                         isLeftRight="True"/>
                     </Button.CommandParameter>
                 </Button>

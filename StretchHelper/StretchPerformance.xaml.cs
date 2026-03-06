@@ -19,10 +19,10 @@ public partial class StretchPerformance : ContentPage, IQueryAttributable
 	public string muscleGroupName { get; private set; } = string.Empty;
 	public bool isLeftRight { get; private set; }
 
-public void ApplyQueryAttributes(IDictionary<string, object> query)
+	public void ApplyQueryAttributes(IDictionary<string, object> query)
 	{
 		if (query.TryGetValue(nameof(muscleGroupName), out var name))
-			muscleGroupName = (string)name;
+				muscleGroupName = (string)name;
 
 		if (query.TryGetValue(nameof(isLeftRight), out var leftRight))
 			isLeftRight = (bool)leftRight;

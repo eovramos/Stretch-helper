@@ -24,13 +24,25 @@ public partial class FeedbackMain : ContentPage
         await DailySVG.ApplyColors(m_body, PointPeriod.Daily);
         await WeeklySVG.ApplyColors(m_body, PointPeriod.Weekly);
         await MonthlySVG.ApplyColors(m_body, PointPeriod.Monthly);
+        DailyProgress.Text   = $"{m_body.GetProgressPercent(PointPeriod.Daily)}%";
+        WeeklyProgress.Text  = $"{m_body.GetProgressPercent(PointPeriod.Weekly)}%";
+        MonthlyProgress.Text = $"{m_body.GetProgressPercent(PointPeriod.Monthly)}%";
     }
 
-    //TODO: This goes to detail page; however, there is no context for D/W/M.
-    //Solution: Add code similar to stretch list to stretch performance 
-    // CommandParam
     private async void NavToDetailPage(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(FeedbackDetailed));
+        //Check for sender is the button
+        //Get the commandparamter into a string
+        //Turn that string into enum -> period
+        if (sender is Button button &&
+            button.CommandParameter is string periodStr &&
+            Enum.TryParse<PointPeriod>(periodStr, out PointPeriod period))
+        {
+            await Shell.Current.GoToAsync(nameof(FeedbackDetailed),
+                new Dictionary<string, object>
+                {
+                    { nameof(FeedbackDetailed.m_period), period },
+                });
+        }
     }
 }

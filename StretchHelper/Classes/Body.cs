@@ -62,6 +62,37 @@ namespace StretchHelper.Classes
             return $"#{r:X2}{g:X2}00";
         }
 
+        // Returns 0-100 representing how much of the period's goal has been completed
+        // across all muscle groups.
+        public int GetProgressPercent(PointPeriod period)
+        {
+            int totalPoints = 0;
+            int periodMax;
+
+            //Get the appropriate max of the period
+            if (period == PointPeriod.Daily)
+                periodMax = DailyMax;
+            else if (period == PointPeriod.Weekly)
+                periodMax = WeeklyMax;
+            else
+                periodMax = MonthlyMax;
+
+            //Cycle through the muslce groups, accumulating their points
+            foreach (var group in m_muscle_groups.Values)
+            {
+                if (period == PointPeriod.Daily)
+                    totalPoints += group.m_daily_points;
+                else if (period == PointPeriod.Weekly)
+                    totalPoints += group.m_weekly_points;
+                else
+                    totalPoints += group.m_monthly_points;
+            }
+
+            //Total max for percentage of progress.
+            int totalMax = periodMax * m_muscle_groups.Count;
+            return (int)(100.0 * totalPoints / totalMax);
+        }
+
         //Later: Additions for restoring points from a save state.
     }
 }

@@ -12,26 +12,32 @@
                          HeightRequest="300"/>
             <Label Text="Daily Progress"
                    HorizontalOptions="Center"/>
-            <Label Text="0%"
+            <Label x:Name="DailyProgress"
+                   Text=""
                    HorizontalOptions="Center"/>
             <Button Text="Details >"
-                    Clicked="NavToDetailPage"/>
+                    Clicked="NavToDetailPage"
+                    CommandParameter="Daily"/>
             <views:Model x:Name="WeeklySVG"
                          HeightRequest="300"/>
             <Label Text="Weekly Progress"
                    HorizontalOptions="Center"/>
-            <Label Text="0%"
+            <Label x:Name="WeeklyProgress"
+                   Text=""
                    HorizontalOptions="Center"/>
             <Button Text="Details >"
-                    Clicked="NavToDetailPage"/>
+                    Clicked="NavToDetailPage"
+                    CommandParameter="Weekly"/>
             <views:Model x:Name="MonthlySVG"
                          HeightRequest="300"/>
             <Label Text="Monthly Progress"
                    HorizontalOptions="Center"/>
-            <Label Text="0%"
+            <Label x:Name="MonthlyProgress"
+                   Text=""
                    HorizontalOptions="Center"/>
             <Button Text="Details >"
-                    Clicked="NavToDetailPage"/>
+                    Clicked="NavToDetailPage"
+                    CommandParameter="Monthly"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

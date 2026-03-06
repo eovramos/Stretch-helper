@@ -21,12 +21,17 @@ namespace StretchHelper.Classes
             m_name = name ?? throw new ArgumentNullException(nameof(name));
         }
 
-        public void AddPoints(int points)
+        public void AddPoints(int points, int dailyMax)
         {
-            //TODO: Add maximum's for weekly/monthly per day
-            m_daily_points += points;
-            m_weekly_points += points;
-            m_monthly_points += points;
+            //Only add as many points as the daily cap allows.
+            //Complicated logic is for stretches providing variable number of points.
+            int actualAdd = Math.Min(points, dailyMax - m_daily_points);
+            if (actualAdd <= 0) return;
+            
+            //Restricts weekly/monthly from ever increasing beyond a daily cap.
+            m_daily_points   += actualAdd;
+            m_weekly_points  += actualAdd;
+            m_monthly_points += actualAdd;
         }
     }
 }

@@ -14,6 +14,7 @@ namespace StretchHelper.Classes
         //that are used by the app.
         private readonly Dictionary<string, MuscleGroup> m_muscle_groups = [];
 
+        //Maxes to be determined by user settings and professional input.
         private const int DailyMax   = 1;
         private const int WeeklyMax  = 7;
         private const int MonthlyMax = 30;
@@ -31,7 +32,7 @@ namespace StretchHelper.Classes
 
         public void AddPoints(string name, int points)
         {
-            m_muscle_groups[name].AddPoints(points);
+            m_muscle_groups[name].AddPoints(points, DailyMax);
         }
 
         // Returns a hex color interpolated from red (0 points) to green (max points).

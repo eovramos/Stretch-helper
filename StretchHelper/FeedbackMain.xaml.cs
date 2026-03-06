@@ -14,6 +14,8 @@ public partial class FeedbackMain : ContentPage
         WeeklySVG.LoadSVG();
         MonthlySVG.LoadSVG();
     }
+    //TODO: This goes to detail page; however, there is no context for D/W/M.
+    //Solution: Add code similar to stretch list.
     private async void NavToDetailPage(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(FeedbackDetailed));

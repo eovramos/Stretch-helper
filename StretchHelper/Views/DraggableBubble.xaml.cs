@@ -53,4 +53,9 @@ public partial class DraggableBubble : ContentView
             await this.TranslateTo(screenWidth - bubbleWidth, TranslationY, 200);
         }
     }
+
+    private async void OnBubbleDoubleTapped(object sender, EventArgs args)
+    {
+        await Shell.Current.GoToAsync(nameof(FeedbackMain));
+    }
 }

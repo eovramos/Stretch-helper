@@ -33,11 +33,5 @@
                 Text="Performance"
                 Clicked="NavToStretchList"
                 Margin="0,24,0,0"/>
-        <!--TO BE REMOVED LATER-->
-        <Button Grid.Row="4"
-                Text="Toggle Color"
-                Clicked="ToggleModelColor"
-                VerticalOptions="Start"
-                Margin="0,8,0,0"/>
     </Grid>
 </ContentPage>

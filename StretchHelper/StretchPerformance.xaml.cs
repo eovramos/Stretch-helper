@@ -37,7 +37,7 @@ public void ApplyQueryAttributes(IDictionary<string, object> query)
 		m_running = false;
 		m_phase = StretchPhase.Left;
 
-		//TODO: This value will be determined by a setting later
+		//NOTE: This value will be determined by a setting later
         m_elapsedTime = TimeSpan.FromSeconds(3); //Starting at 10 seconds
         TimerLabel.Text = m_elapsedTime.ToString(@"mm\:ss");
 
@@ -57,7 +57,8 @@ public void ApplyQueryAttributes(IDictionary<string, object> query)
 		}
 	}
 
-	private void TimerExpired()
+	//Async becuase of visual update after stretch is complete.
+	private async void TimerExpired()
 	{
 		m_timer.Stop();
 		m_running = false;
@@ -72,6 +73,7 @@ public void ApplyQueryAttributes(IDictionary<string, object> query)
             StartStopButton.Text = "Complete!";
             StartStopButton.IsEnabled = false;
             m_body.AddPoints(muscleGroupName, 1);
+            await ModelBubble.ApplyColors(m_body, PointPeriod.Daily);
         }
         else if (m_phase == StretchPhase.Left)
         {

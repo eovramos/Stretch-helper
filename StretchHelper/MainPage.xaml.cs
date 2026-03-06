@@ -27,10 +27,5 @@ namespace StretchHelper
         {
             await Shell.Current.GoToAsync(nameof(FeedbackMain));
         }
-        //To be removed later
-        private async void ToggleModelColor(object sender, EventArgs e)
-        {
-            await SVG.ToggleColor();
-        }
     } 
 }

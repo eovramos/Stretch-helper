@@ -7,6 +7,23 @@ public partial class Model : ContentView
     private bool m_isHighlighted = false;
     private bool m_svgLoaded = false;
     private bool m_webViewReady = false;
+    private bool m_tappingEnabled = false;
+    private bool m_pendingTapping = false;
+
+    // Fired when the user taps a muscle group — passes the muscle group name.
+    public event Action<string>? MuscleGroupTapped;
+
+    // Reverse map: SVG element ID → muscle group name.
+    private static readonly Dictionary<string, string> s_elementToMuscle = new()
+    {
+        { "neck",      "Neck" },
+        { "rightArm",  "Arms" },
+        { "leftArm",   "Arms" },
+        { "torso",     "Torso" },
+        { "upperLegF", "Upper Leg F" },
+        { "rightLeg",  "Lower Leg" },
+        { "leftLeg",   "Lower Leg" },
+    };
 
     // Stored when ApplyColors is called before the WebView has finished loading.
     private Body? m_pendingBody = null;
@@ -55,6 +72,12 @@ public partial class Model : ContentView
             await ApplyColorsInternal(m_pendingBody, m_pendingPeriod);
             m_pendingBody = null;
         }
+
+        if (m_pendingTapping)
+        {
+            m_pendingTapping = false;
+            await InjectTapListener();
+        }
     }
 
     // Called in OnAppearing() of all pages to color each muscle group from Body's point data.
@@ -79,6 +102,40 @@ public partial class Model : ContentView
             foreach (string id in entry.Value)
                 await SetBodyColor(id, color);
         }
+    }
+
+    //Injects a JS click listener so tapping a muscle group fires MuscleGroupTapped.
+    //Only runs once — safe to call from OnAppearing on a singleton page.
+    public async Task EnableMuscleGroupTapping()
+    {
+        if (m_tappingEnabled) return;
+        m_tappingEnabled = true;
+        SVG_Image.Navigating += OnSvgNavigating;
+
+        if (!m_webViewReady)
+        {
+            // WebView still loading — defer JS injection until OnWebViewNavigated fires.
+            m_pendingTapping = true;
+            return;
+        }
+        await InjectTapListener();
+    }
+
+    private async Task InjectTapListener()
+    {
+        await SVG_Image.EvaluateJavaScriptAsync(
+            "document.getElementById('allParts').addEventListener('click', function(e) {" +
+            "  if (e.target.id) window.location = 'app://muscle/' + e.target.id;" +
+            "});");
+    }
+
+    private void OnSvgNavigating(object? sender, WebNavigatingEventArgs e)
+    {
+        if (!e.Url.StartsWith("app://muscle/")) return;
+        e.Cancel = true;
+        string elementId = e.Url.Replace("app://muscle/", "");
+        if (s_elementToMuscle.TryGetValue(elementId, out string? muscleName))
+            MuscleGroupTapped?.Invoke(muscleName);
     }
 
     // Toggles the whole body between red and green.

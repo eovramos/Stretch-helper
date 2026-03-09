@@ -94,6 +94,31 @@ namespace StretchHelper.Classes
             return (int)(100.0 * totalPoints / totalMax);
         }
 
+        // Returns 0-100 for a single muscle group's progress toward the period max.
+        public int GetMusclePercent(string name, PointPeriod period)
+        {
+            int points;
+            int max;
+
+            if (period == PointPeriod.Daily)
+            {
+                points = m_muscle_groups[name].m_daily_points;
+                max = DailyMax;
+            }
+            else if (period == PointPeriod.Weekly)
+            {
+                points = m_muscle_groups[name].m_weekly_points;
+                max = WeeklyMax;
+            }
+            else
+            {
+                points = m_muscle_groups[name].m_monthly_points;
+                max = MonthlyMax;
+            }
+
+            return (int)(100.0 * Math.Clamp((double)points / max, 0, 1));
+        }
+
         //Later: Additions for restoring points from a save state.
     }
 }

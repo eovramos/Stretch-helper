@@ -1,3 +1,4 @@
+using CommunityToolkit.Maui.Views;
 using StretchHelper.Classes;
 
 namespace StretchHelper;
@@ -14,16 +15,24 @@ public partial class FeedbackDetailed : ContentPage, IQueryAttributable
     }
 
     public FeedbackDetailed(Body body)
-	{
-		InitializeComponent();
+    {
+        InitializeComponent();
         m_body = body;
-	}
+        SVG.MuscleGroupTapped += OnMuscleGroupTapped;
+    }
+
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         SVG.LoadSVG();
-        //TODO: This period will be passed in via commandparam
         await SVG.ApplyColors(m_body, m_period);
+        await SVG.EnableMuscleGroupTapping();
         Progress.Text = $"Progress: {m_body.GetProgressPercent(m_period)}%";
+    }
+
+    private async void OnMuscleGroupTapped(string muscleName)
+    {
+        int percent = m_body.GetMusclePercent(muscleName, m_period);
+        await this.ShowPopupAsync(new MusclePopup(muscleName, percent));
     }
 }

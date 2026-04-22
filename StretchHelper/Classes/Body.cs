@@ -81,8 +81,19 @@ namespace StretchHelper.Classes
             }
 
             double t = Math.Clamp((double)points / max, 0, 1);
-            int r = (int)(255 * (1 - t));
-            int g = (int)(200 * t);
+            int r, g;
+            if (t <= 0.5)
+            {
+                // Red -> Yellow: R stays 255, G rises 0->255
+                r = 255;
+                g = (int)(255 * (t / 0.5));
+            }
+            else
+            {
+                // Yellow -> Green: G stays 255, R drops 255->0
+                r = (int)(255 * (1.0 - (t - 0.5) / 0.5));
+                g = 255;
+            }
             return $"#{r:X2}{g:X2}00";
         }
 

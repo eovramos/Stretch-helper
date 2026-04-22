@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="StretchHelper.FeedbackDetailed"
              xmlns:views="clr-namespace:StretchHelper.Views"
-             Title="FeedbackDetailed">
+             Title="FeedbackDetailed"
+             BackgroundColor="{StaticResource Background}">
     <Grid Padding="32"
           RowSpacing="8">
         <Grid.RowDefinitions>
@@ -14,6 +15,9 @@
         <Label Text="DWM Model Detail Page"
                VerticalOptions="Center"
                HorizontalOptions="Center"
+               FontSize="22"
+               FontAttributes="Bold"
+               Margin="0,24,0,0"
                Grid.Row="0"/>
         <views:Model x:Name="SVG"
                      Grid.Row="1"/>
@@ -21,6 +25,9 @@
                Text=""
                VerticalOptions="Center"
                HorizontalOptions="Center"
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="{StaticResource Secondary}"
                Grid.Row="2"/>
     </Grid>
 </ContentPage>

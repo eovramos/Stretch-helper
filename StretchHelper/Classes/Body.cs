@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using StretchHelper.Data;
 
 namespace StretchHelper.Classes
 {
@@ -14,13 +15,17 @@ namespace StretchHelper.Classes
         //that are used by the app.
         private readonly Dictionary<string, MuscleGroup> m_muscle_groups = [];
 
+        private readonly PointsDatabase m_db;
+
         //Maxes to be determined by user settings and professional input.
         private const int DailyMax   = 1;
         private const int WeeklyMax  = 7;
         private const int MonthlyMax = 30;
 
-        public Body()
+        //Constructor injection of database
+        public Body(PointsDatabase db)
         {
+            m_db = db;
             m_muscle_groups["Neck"] = new MuscleGroup("Neck");
             m_muscle_groups["Torso"] = new MuscleGroup("Torso");
             m_muscle_groups["Back"] = new MuscleGroup("Back");
@@ -30,9 +35,27 @@ namespace StretchHelper.Classes
             m_muscle_groups["Lower Leg"] = new MuscleGroup("Lower Leg");
         }
 
+        //Task to get db records of values.
+        public async Task LoadAsync()
+        {
+            var records = await m_db.LoadAllAsync();
+            foreach (var r in records)
+            {
+                if (m_muscle_groups.TryGetValue(r.Name, out var group))
+                {
+                    group.m_daily_points   = r.DailyPoints;
+                    group.m_weekly_points  = r.WeeklyPoints;
+                    group.m_monthly_points = r.MonthlyPoints;
+                }
+            }
+        }
+
+        //Upon adding points, points are also stored to db
         public void AddPoints(string name, int points)
         {
             m_muscle_groups[name].AddPoints(points, DailyMax);
+            var g = m_muscle_groups[name];
+            _ = m_db.SaveAsync(name, g.m_daily_points, g.m_weekly_points, g.m_monthly_points);
         }
 
         // Returns a hex color interpolated from red (0 points) to green (max points).

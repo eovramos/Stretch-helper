@@ -12,14 +12,14 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Label Text="DWM Model Detail Page"
-               VerticalOptions="Center" 
+               VerticalOptions="Center"
                HorizontalOptions="Center"
                Grid.Row="0"/>
         <views:Model x:Name="SVG"
                      Grid.Row="1"/>
         <Label x:Name="Progress"
                Text=""
-               VerticalOptions="Center" 
+               VerticalOptions="Center"
                HorizontalOptions="Center"
                Grid.Row="2"/>
     </Grid>
